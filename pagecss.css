@@ -1,0 +1,3879 @@
+/* ==================================================
+   SONIA YU ENTERPRISES
+   MAIN STYLESHEET
+================================================== */
+
+/* Theme Variables */
+
+:root {
+    --navy: #071a33;
+    --blue: #2476e6;
+    --text: #102b4a;
+    --muted: #58718b;
+    --white: #ffffff;
+    --border: #d6e5f5;
+    --header-height: 86px;
+    --smooth: cubic-bezier(.22, 1, .36, 1);
+    --shadow: 0 20px 52px rgba(7, 38, 80, .08);
+}
+
+
+/* ==================================================
+   BASE STYLES
+================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+
+    background: #f7faff;
+    color: var(--text);
+
+    font: 15px/1.7 "Segoe UI", Arial, sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.IconSprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+::selection {
+    color: #ffffff;
+    background: #257beb;
+}
+
+:focus-visible {
+    outline: 3px solid #82cfff;
+    outline-offset: 4px;
+}
+
+section[id],
+footer[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* ==================================================
+   ACCESSIBILITY AND SCROLL PROGRESS
+================================================== */
+
+.SkipLink {
+    position: fixed;
+    top: -80px;
+    left: 18px;
+    z-index: 200;
+
+    padding: 11px 16px;
+
+    background: #ffffff;
+    color: var(--navy);
+
+    border-radius: 8px;
+
+    font-weight: 800;
+}
+
+.SkipLink:focus {
+    top: 12px;
+}
+
+.ScrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 150;
+
+    width: 0;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #286fe8,
+        #73cfff
+    );
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.Header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto minmax(120px, 1fr);
+
+    align-items: center;
+    gap: 18px;
+
+    min-height: var(--header-height);
+
+    padding: 13px clamp(22px, 3.5vw, 60px);
+
+    background: rgba(255, 255, 255, .97);
+
+    border-bottom: 1px solid #e0e9f3;
+
+    box-shadow: 0 6px 26px rgba(9, 43, 81, .055);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.Header.is-scrolled {
+    background: rgba(255, 255, 255, .99);
+
+    box-shadow: 0 12px 34px rgba(8, 44, 84, .1);
+}
+
+
+/* Company Logo */
+
+.Logo {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    color: #0b3259;
+}
+
+.BrandMark,
+.Header .Logo .BrandMark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 56px;
+
+    width: 56px;
+    height: 56px;
+
+    padding: 4px;
+
+    overflow: hidden;
+
+    background: #f0f7ff;
+
+    border: 1px solid #d5e8fc;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 12px rgba(10, 58, 110, .08);
+
+    transition:
+        transform .3s var(--smooth),
+        border-color .3s ease;
+}
+
+.BrandMark img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transform: scale(1.12);
+}
+
+.BrandMark svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.Logo:hover .BrandMark {
+    transform: translateY(-2px);
+
+    border-color: #aacff6;
+}
+
+.LogoText {
+    font-size: clamp(15px, 1.4vw, 19px);
+    font-weight: 850;
+
+    line-height: 1.2;
+    letter-spacing: -.6px;
+
+    white-space: nowrap;
+}
+
+.LogoText strong {
+    color: #2078e2;
+}
+
+
+/* Navigation */
+
+.Header nav {
+    justify-self: center;
+    min-width: 0;
+}
+
+.Header nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+
+    padding: 5px;
+
+    background: #f4f8fd;
+
+    border: 1px solid #e5edf6;
+    border-radius: 999px;
+
+    list-style: none;
+}
+
+.Header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 9px 11px;
+
+    background: transparent;
+    color: #58708a;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    transition:
+        color .23s ease,
+        background .23s ease,
+        box-shadow .23s ease;
+}
+
+.Header nav a:hover {
+    background: #e7f1fd;
+    color: #165baa;
+}
+
+.Header nav a.active,
+.Header nav a[aria-current="location"] {
+    background: #ffffff;
+    color: #115db4;
+
+    box-shadow: 0 2px 9px rgba(17, 74, 134, .13);
+}
+
+
+/* Contact Button */
+
+.HeaderContact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+
+    gap: 12px;
+
+    min-height: 46px;
+
+    padding: 12px 18px;
+
+    background: #0d345d;
+    color: #ffffff;
+
+    border: 1px solid #0c3b68;
+    border-radius: 11px;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    box-shadow: 0 6px 15px rgba(11, 53, 98, .12);
+
+    transition:
+        background .3s ease,
+        transform .3s var(--smooth),
+        box-shadow .3s ease;
+}
+
+.HeaderContact span {
+    font-size: 17px;
+    line-height: 1;
+
+    transition: transform .3s var(--smooth);
+}
+
+.HeaderContact:hover {
+    background: #155da8;
+
+    border-color: #155da8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 22px rgba(18, 91, 170, .19);
+}
+
+.HeaderContact:hover span {
+    transform: translate(2px, -2px);
+}
+
+.MobileNavToggle,
+.MobileContactItem {
+    display: none;
+}
+
+
+/* ==================================================
+   WELCOME SECTION
+================================================== */
+
+.Box1 {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+
+    align-items: center;
+
+    gap: clamp(26px, 4vw, 66px);
+
+    min-height: 710px;
+
+    overflow: hidden;
+
+    padding: 82px clamp(24px, 6vw, 95px) 112px;
+
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(154, 205, 255, .36),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 58% 88%,
+            rgba(73, 150, 236, .13),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            #ffffff,
+            #f3f9ff 53%,
+            #dceeff
+        );
+}
+
+.Box1::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 95% 15%,
+            rgba(51, 141, 246, .14),
+            transparent 36%
+        ),
+        radial-gradient(
+            circle at 3% 92%,
+            rgba(70, 177, 244, .1),
+            transparent 37%
+        );
+
+    pointer-events: none;
+}
+
+.Box1::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+
+    width: 22%;
+    height: 100%;
+
+    background: linear-gradient(
+        180deg,
+        #0a345d,
+        #092846
+    );
+
+    opacity: .95;
+
+    pointer-events: none;
+}
+
+.WelcomeContent {
+    position: relative;
+    z-index: 4;
+
+    max-width: 680px;
+
+    animation: WelcomeReveal .8s var(--smooth) both;
+}
+
+.WelcomeLabel {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 26px;
+
+    color: #176dd4;
+
+    font-size: 10px;
+    font-weight: 850;
+
+    letter-spacing: 1.6px;
+}
+
+.PulseDot {
+    width: 8px;
+    height: 8px;
+
+    background: #227be8;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 5px #d9ebff;
+
+    animation: Pulse 2.5s infinite;
+}
+
+.WelcomeContent h1 {
+    max-width: 720px;
+
+    margin-bottom: 24px;
+
+    color: #082c50;
+
+    font-size: clamp(42px, 5.05vw, 73px);
+    font-weight: 850;
+
+    line-height: 1.06;
+    letter-spacing: -3px;
+
+    text-wrap: balance;
+}
+
+.WelcomeContent h1 span {
+    color: #1d76e2;
+}
+
+.WelcomeContent > p {
+    max-width: 545px;
+
+    color: #56718b;
+
+    font-size: clamp(14px, 1.15vw, 16px);
+    line-height: 1.95;
+}
+
+
+/* Hero Buttons */
+
+.HeroActions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 34px;
+}
+
+.MainButton,
+.SecondaryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 55px;
+
+    padding: 14px 22px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 850;
+
+    transition:
+        transform .4s var(--smooth),
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.MainButton {
+    position: relative;
+    overflow: hidden;
+
+    background: #2476e6;
+    color: #ffffff;
+
+    box-shadow: 0 12px 25px rgba(33, 104, 220, .18);
+}
+
+.MainButton svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+
+    transition: transform .35s var(--smooth);
+}
+
+.MainButton:hover {
+    background: #0e58bd;
+
+    box-shadow: 0 16px 32px rgba(34, 105, 220, .24);
+
+    transform: translateY(-3px);
+}
+
+.MainButton:hover svg {
+    transform: translateX(5px);
+}
+
+.SecondaryButton {
+    background: #ffffff;
+    color: #164b7c;
+
+    border: 1px solid #c5dced;
+}
+
+.SecondaryButton:hover {
+    background: #eef7ff;
+
+    transform: translateY(-3px);
+}
+
+
+/* Hero Features */
+
+.HeroFeatures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 14px 20px;
+
+    margin-top: 40px;
+}
+
+.HeroFeatures span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #37648b;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.HeroFeatures span::before {
+    content: "";
+
+    width: 17px;
+    height: 2px;
+
+    background: #2884f4;
+}
+
+
+/* Hero Image */
+
+.HeroVisual {
+    position: relative;
+
+    justify-self: end;
+
+    width: 100%;
+    max-width: 610px;
+    min-width: 0;
+
+    padding: 25px 30px 30px 0;
+
+    animation: WelcomeReveal 1s var(--smooth) both;
+}
+
+.HeroVisualGlow {
+    position: absolute;
+    inset: 0 0 12px 32px;
+    z-index: -1;
+
+    background: #0c3c70;
+
+    border: 1px solid rgba(155, 206, 255, .45);
+    border-radius: 210px 8px 8px 8px;
+}
+
+.HeroPhotoFrame {
+    position: relative;
+
+    height: clamp(400px, 37vw, 530px);
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        140deg,
+        #95bfe7,
+        #123f66
+    );
+
+    border: 9px solid #ffffff;
+    border-radius: 210px 9px 9px 9px;
+
+    box-shadow: 0 30px 76px rgba(8, 49, 106, .21);
+}
+
+.HeroWorkPhoto {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 1s var(--smooth);
+}
+
+.HeroPhotoFrame:hover .HeroWorkPhoto {
+    transform: scale(1.06);
+}
+
+.HeroPhotoFrame::after {
+    content: "";
+
+    position: absolute;
+    inset: 48% 0 0;
+
+    background: linear-gradient(
+        transparent,
+        rgba(2, 19, 37, .87)
+    );
+
+    pointer-events: none;
+}
+
+.HeroPhotoCaption {
+    position: absolute;
+    z-index: 2;
+
+    left: 28px;
+    right: 25px;
+    bottom: 28px;
+
+    display: grid;
+    gap: 8px;
+
+    color: #ffffff;
+}
+
+.HeroPhotoCaption span {
+    color: #9ddbff;
+
+    font-size: 10px;
+    font-weight: 850;
+
+    letter-spacing: 1.5px;
+}
+
+.HeroPhotoCaption strong {
+    font-size: clamp(20px, 2.1vw, 27px);
+    line-height: 1.3;
+}
+
+
+/* Scroll Indicator */
+
+.ScrollHint {
+    position: absolute;
+    left: clamp(25px, 7vw, 115px);
+    bottom: 26px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #718da6;
+
+    font-size: 9px;
+    font-weight: 850;
+
+    letter-spacing: 1.7px;
+}
+
+.ScrollHint span {
+    width: 35px;
+    height: 1px;
+
+    background: #2c8bef;
+}
+
+
+/* ==================================================
+   SHARED SECTION HEADINGS
+================================================== */
+
+.SectionTitle {
+    max-width: 720px;
+
+    margin: 0 auto 49px;
+
+    text-align: center;
+}
+
+.SectionLabel {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: #1e70d4;
+
+    font-size: 10px;
+    font-weight: 850;
+
+    letter-spacing: 1.8px;
+}
+
+.SectionLabel::before {
+    content: "";
+
+    width: 25px;
+    height: 2px;
+
+    background: currentColor;
+}
+
+.SectionTitle h2 {
+    margin-bottom: 16px;
+
+    color: #092e50;
+
+    font-size: clamp(34px, 3.85vw, 53px);
+    font-weight: 850;
+
+    letter-spacing: -1.8px;
+    line-height: 1.1;
+
+    text-wrap: balance;
+}
+
+.SectionTitle h2 span {
+    color: #2075e3;
+}
+
+.SectionTitle p {
+    max-width: 695px;
+
+    margin: auto;
+
+    color: #647e95;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* ==================================================
+   MISSION AND VISION
+================================================== */
+
+.Purpose {
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 95px clamp(24px, 6vw, 95px);
+
+    background:
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(71, 151, 245, .10),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f0f7ff 65%,
+            #e7f2ff
+        );
+}
+
+
+/* Background Circles */
+
+.Purpose::before,
+.Purpose::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.Purpose::before {
+    top: -180px;
+    right: -160px;
+
+    width: 480px;
+    height: 480px;
+
+    border: 65px solid rgba(46, 125, 230, .045);
+}
+
+.Purpose::after {
+    bottom: -200px;
+    left: -140px;
+
+    width: 440px;
+    height: 440px;
+
+    border: 55px solid rgba(46, 125, 230, .045);
+}
+
+.Purpose .SectionTitle {
+    margin-bottom: 42px;
+}
+
+
+/* Mission and Vision Grid */
+
+.PurposeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* Mission and Vision Cards */
+
+.PurposeCard {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+    min-height: 300px;
+
+    overflow: hidden;
+
+    padding: clamp(28px, 3.5vw, 45px);
+
+    background: #ffffff;
+
+    border: 1px solid #d6e5f5;
+    border-top: 4px solid #2476e6;
+    border-radius: 16px;
+
+    box-shadow: 0 15px 40px rgba(7, 38, 80, .06);
+
+    transition:
+        transform .35s var(--smooth),
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.PurposeCard::after {
+    content: "";
+
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    z-index: -1;
+
+    width: 220px;
+    height: 220px;
+
+    border: 30px solid rgba(36, 118, 230, .045);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    transition: transform .5s ease;
+}
+
+.PurposeCard:hover {
+    transform: translateY(-6px);
+
+    border-color: #8bbcf3;
+
+    box-shadow: 0 22px 50px rgba(7, 38, 80, .12);
+}
+
+.PurposeCard:hover::after {
+    transform: scale(1.15);
+}
+
+
+/* Mission and Vision Icons */
+
+.PurposeIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 24px;
+
+    background: #eaf3ff;
+    color: #2476e6;
+
+    border: 1px solid #d4e6fc;
+    border-radius: 15px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease;
+}
+
+.PurposeIcon svg {
+    width: 29px;
+    height: 29px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.PurposeCard:hover .PurposeIcon {
+    background: #2476e6;
+    color: #ffffff;
+
+    transform: translateY(-3px);
+}
+
+
+/* Mission and Vision Content */
+
+.PurposeLabel {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #2476e6;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+}
+
+.PurposeCard h3 {
+    margin-bottom: 16px;
+
+    color: #092e50;
+
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+.PurposeCard p {
+    max-width: 550px;
+
+    color: #58718b;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* Vision Card Theme */
+
+.PurposeCard--vision {
+    background: linear-gradient(
+        145deg,
+        #103e70,
+        #091d36
+    );
+
+    border-color: #1e5186;
+    border-top-color: #69baff;
+}
+
+.PurposeCard--vision::after {
+    border-color: rgba(255, 255, 255, .045);
+}
+
+.PurposeCard--vision .PurposeIcon {
+    background: rgba(255, 255, 255, .09);
+    color: #9bd1ff;
+
+    border-color: rgba(255, 255, 255, .12);
+}
+
+.PurposeCard--vision .PurposeLabel {
+    color: #8ac7ff;
+}
+
+.PurposeCard--vision h3 {
+    color: #ffffff;
+}
+
+.PurposeCard--vision p {
+    color: #c5d8eb;
+}
+
+.PurposeCard--vision:hover {
+    border-color: #69baff;
+}
+
+
+/* ==================================================
+   SERVICES
+================================================== */
+
+.Services {
+    position: relative;
+
+    padding: 105px 5.5% 125px;
+
+    background:
+        radial-gradient(
+            circle at 97% 7%,
+            rgba(86, 161, 244, .12),
+            transparent 29%
+        ),
+        radial-gradient(
+            circle at 2% 97%,
+            rgba(105, 192, 255, .12),
+            transparent 30%
+        ),
+        linear-gradient(
+            155deg,
+            #f9fcff,
+            #eef6ff 58%,
+            #f7fbff
+        );
+}
+
+.Services .SectionTitle {
+    margin-bottom: 46px;
+}
+
+.ServiceContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+}
+
+
+/* Service Cards */
+
+.ServiceCard {
+    display: grid;
+    grid-template-columns: minmax(0, 42.5%) minmax(0, 57.5%);
+
+    min-width: 0;
+    min-height: 330px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #bfd9f3;
+    border-left: 4px solid #0866b4;
+    border-radius: 12px;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .35s var(--smooth);
+}
+
+.ServiceCard:hover {
+    transform: translateY(-3px);
+
+    border-color: #83b6eb;
+
+    box-shadow: 0 18px 38px rgba(7, 38, 80, .1);
+}
+
+
+/* Service Photos */
+
+.ServicePhotos {
+    position: relative;
+
+    min-height: 330px;
+
+    overflow: hidden;
+
+    background: #e2effc;
+}
+
+.ServicePhotos img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+
+    transform: scale(1.04);
+
+    transition:
+        opacity .8s ease,
+        transform 5s ease;
+}
+
+.ServicePhotos img.active {
+    opacity: 1;
+
+    transform: scale(1);
+}
+
+.ServicePhotos::after {
+    content: "";
+
+    position: absolute;
+    inset: 55% 0 0;
+
+    background: linear-gradient(
+        transparent,
+        rgba(5, 24, 47, .48)
+    );
+
+    pointer-events: none;
+}
+
+
+/* Photo Labels */
+
+.PhotoTopBadge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+
+    padding: 8px 12px;
+
+    background: rgba(255, 255, 255, .94);
+    color: #164b7c;
+
+    border-radius: 5px;
+
+    font-size: 9px;
+    font-weight: 850;
+
+    letter-spacing: 1.1px;
+
+    backdrop-filter: blur(8px);
+}
+
+.PhotoCounter {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 2;
+
+    padding: 7px 12px;
+
+    background: rgba(7, 26, 51, .75);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    letter-spacing: 1px;
+}
+
+
+/* Service Details */
+
+.ServiceDetails {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    padding: clamp(26px, 3.5vw, 48px);
+}
+
+.ServiceTitleRow {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.ServiceIcon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    background: #eaf4ff;
+    color: #1c73db;
+
+    border: 1px solid #d2e7ff;
+    border-radius: 12px;
+}
+
+.ServiceIcon svg {
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ServiceTitleRow h3 {
+    color: #123c63;
+
+    font-size: clamp(24px, 2.7vw, 34px);
+    font-weight: 850;
+
+    line-height: 1.2;
+    letter-spacing: -.7px;
+}
+
+.ServiceDetails > p {
+    max-width: 600px;
+
+    color: #607991;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* Available Services */
+
+.ServiceOfferings {
+    padding: 18px 20px;
+
+    background: #f5f9fe;
+
+    border: 1px solid #dce8f5;
+    border-radius: 9px;
+}
+
+.ServiceOfferingsHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e0e9f4;
+}
+
+.ServiceOfferingsLabel {
+    color: #366791;
+
+    font-size: 10px;
+    font-weight: 850;
+
+    letter-spacing: 1.3px;
+}
+
+.ServiceOfferingsCount {
+    color: #2476e6;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ServiceOfferingsList {
+    display: grid;
+
+    gap: 9px;
+
+    padding-top: 12px;
+
+    list-style: none;
+}
+
+.ServiceOfferingsList li {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #2d5378;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.ServiceOfferingsList li::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background: #2a83e8;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px #e4effd;
+}
+
+
+/* ==================================================
+   TEAM GALLERY
+================================================== */
+
+.Gallery {
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 105px 5.5%;
+
+    background: linear-gradient(
+        125deg,
+        #0b2849,
+        #0d3a66 65%,
+        #092742
+    );
+}
+
+.Gallery::before {
+    content: "";
+
+    position: absolute;
+    top: -200px;
+    left: -180px;
+    z-index: -1;
+
+    width: 550px;
+    height: 550px;
+
+    border: 65px solid rgba(255, 255, 255, .035);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.GalleryShell {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+
+    align-items: center;
+
+    gap: clamp(28px, 5vw, 80px);
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+}
+
+.GalleryShell .SectionTitle {
+    margin: 0;
+
+    text-align: left;
+}
+
+.GalleryShell .SectionTitle p {
+    margin: 0;
+}
+
+.Gallery .SectionLabel {
+    color: #8dc7ff;
+}
+
+.Gallery .SectionTitle h2 {
+    color: #ffffff;
+}
+
+.Gallery .SectionTitle h2 span {
+    color: #7fc3ff;
+}
+
+.Gallery .SectionTitle p {
+    color: #b9cde3;
+}
+
+
+/* Gallery Viewport */
+
+.GalleryContainer {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    height: 520px;
+
+    padding: 15px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, .06);
+
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    -webkit-mask-image: linear-gradient(
+        transparent,
+        #000000 7%,
+        #000000 93%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        transparent,
+        #000000 7%,
+        #000000 93%,
+        transparent
+    );
+}
+
+.GalleryColumn {
+    position: relative;
+
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.GalleryTrack {
+    will-change: transform;
+}
+
+.GalleryGroup {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding-bottom: 15px;
+}
+
+.GalleryPhoto {
+    position: relative;
+
+    min-width: 0;
+    height: 220px;
+
+    overflow: hidden;
+
+    background: #dce9f6;
+
+    border: 3px solid rgba(255, 255, 255, .85);
+    border-radius: 10px;
+}
+
+.GalleryPhoto img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform .65s var(--smooth);
+}
+
+.GalleryPhoto:hover img {
+    transform: scale(1.06);
+}
+
+.GalleryContainer.is-paused {
+    outline: 2px solid rgba(113, 184, 255, .6);
+}
+
+
+/* ==================================================
+   ACHIEVEMENTS
+================================================== */
+
+.Achievements {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 105px 5.5%;
+
+    background:
+        radial-gradient(
+            circle at 95% 10%,
+            rgba(60, 142, 237, .09),
+            transparent 35%
+        ),
+        #f5f9ff;
+}
+
+
+/* Achievement Scrolling Area */
+
+.AchievementViewport {
+    position: relative;
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    padding: 18px 0;
+
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.AchievementTrack {
+    display: flex;
+
+    width: max-content;
+
+    will-change: transform;
+}
+
+.AchievementGroup {
+    display: flex;
+
+    flex-shrink: 0;
+
+    gap: 18px;
+
+    padding-right: 18px;
+}
+
+
+/* Achievement Cards */
+
+.AchievementPhotoCard {
+    flex: 0 0 320px;
+
+    width: 320px;
+
+    padding: 9px;
+
+    background: #ffffff;
+
+    border: 1px solid #d6e5f4;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 25px rgba(10, 54, 99, .07);
+
+    transition:
+        transform .3s var(--smooth),
+        border-color .3s ease;
+}
+
+.AchievementPhotoCard:hover {
+    transform: translateY(-4px);
+
+    border-color: #8ab9ea;
+}
+
+.AchievementPhotoImage {
+    height: 240px;
+
+    overflow: hidden;
+
+    background: #ecf4fc;
+
+    border-radius: 7px;
+}
+
+.AchievementPhotoImage img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.AchievementViewport.is-paused {
+    outline: 2px solid #a3cafa;
+    outline-offset: 5px;
+}
+
+
+/* ==================================================
+   CUSTOMER FEEDBACK
+================================================== */
+
+.CustomerFeedback {
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 105px 5.5%;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(108, 174, 248, .16),
+            transparent 35%
+        ),
+        linear-gradient(
+            130deg,
+            #ffffff,
+            #eaf4ff
+        );
+}
+
+.CustomerFeedback::after {
+    content: "";
+
+    position: absolute;
+    right: -150px;
+    bottom: -210px;
+    z-index: -1;
+
+    width: 470px;
+    height: 470px;
+
+    border: 50px solid rgba(36, 118, 230, .04);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.FeedbackShell .GalleryContainer {
+    background: #e4effb;
+
+    border-color: #cbdff5;
+}
+
+.FeedbackPhoto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 250px;
+
+    background: #ffffff;
+
+    border: 1px solid #d3e4f5;
+}
+
+.FeedbackPhoto img {
+    object-fit: contain;
+}
+
+.FeedbackPhoto img[hidden] {
+    display: none;
+}
+
+
+/* Feedback Placeholder */
+
+.FeedbackPlaceholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #f5faff,
+        #e6f1fd
+    );
+
+    color: #5e7b99;
+
+    text-align: center;
+}
+
+.FeedbackPlaceholderSymbol {
+    color: #7cb0ed;
+
+    font-size: 58px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+.FeedbackPlaceholder strong {
+    color: #315b85;
+
+    font-size: 13px;
+}
+
+.FeedbackPlaceholder small {
+    font-size: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.FeedbackPhoto.has-photo .FeedbackPlaceholder {
+    display: none;
+}
+
+.FeedbackNote {
+    grid-column: 1 / -1;
+
+    margin-top: -10px;
+
+    color: #6a849d;
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   SERVICE PROCESS
+================================================== */
+
+.Process {
+    position: relative;
+
+    padding: 100px 5.5% 110px;
+
+    background: #ffffff;
+}
+
+.ProcessContainer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+}
+
+
+/* Process Cards */
+
+.ProcessCard {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+    min-height: 260px;
+
+    padding: 30px 24px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f3f8fe
+    );
+
+    border: 1px solid #d8e6f5;
+    border-top: 3px solid #2476e6;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 30px rgba(7, 38, 80, .055);
+
+    transition:
+        transform .35s var(--smooth),
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.ProcessCard:hover {
+    transform: translateY(-6px);
+
+    border-color: #9ac4f1;
+
+    box-shadow: 0 18px 35px rgba(7, 38, 80, .1);
+}
+
+.ProcessNumber {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: -1;
+
+    color: #e0edfc;
+
+    font-size: 62px;
+    font-weight: 850;
+
+    line-height: 1;
+}
+
+.ProcessIcon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 25px;
+
+    background: #e5f0ff;
+    color: #2476e6;
+
+    border: 1px solid #d1e4fc;
+    border-radius: 12px;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+.ProcessIcon svg {
+    width: 26px;
+    height: 26px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ProcessCard:hover .ProcessIcon {
+    background: #2476e6;
+    color: #ffffff;
+}
+
+.ProcessCard h3 {
+    margin-bottom: 12px;
+
+    color: #123c63;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    line-height: 1.35;
+}
+
+.ProcessCard p {
+    color: #607991;
+
+    font-size: 13px;
+
+    line-height: 1.85;
+}
+
+
+/* ==================================================
+   MESSAGE US
+================================================== */
+
+.MessageSection {
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 105px 5.5%;
+
+    background:
+        radial-gradient(
+            circle at 95% 8%,
+            rgba(63, 145, 240, .12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f5faff,
+            #e8f2ff
+        );
+}
+
+.MessageSection::before {
+    content: "";
+
+    position: absolute;
+    left: -180px;
+    bottom: -210px;
+    z-index: -1;
+
+    width: 500px;
+    height: 500px;
+
+    border: 60px solid rgba(35, 116, 226, .05);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.MessageShell {
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+.MessageLayout {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+
+    align-items: stretch;
+
+    gap: 24px;
+}
+
+
+/* Contact Introduction */
+
+.MessageIntro {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    padding: clamp(30px, 4vw, 48px);
+
+    background: linear-gradient(
+        145deg,
+        #123f6d,
+        #091d36
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #1f4f80;
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+}
+
+.MessageIntro::after {
+    content: "";
+
+    position: absolute;
+    top: -120px;
+    right: -150px;
+    z-index: -1;
+
+    width: 380px;
+    height: 380px;
+
+    border: 45px solid rgba(255, 255, 255, .045);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.MessageIntroEyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 24px;
+
+    color: #9bcaff;
+
+    font-size: 10px;
+    font-weight: 850;
+
+    letter-spacing: 1.5px;
+}
+
+.MessageIntroDot {
+    width: 7px;
+    height: 7px;
+
+    background: #82c7ff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px rgba(130, 199, 255, .15);
+}
+
+.MessageIntro h3 {
+    margin-bottom: 20px;
+
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 850;
+
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.MessageIntro h3 span {
+    color: #87c3ff;
+}
+
+.MessageIntroTop p {
+    color: #bfd3e9;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* Contact Service Topics */
+
+.MessageTopics {
+    display: grid;
+
+    gap: 10px;
+
+    margin-top: 35px;
+}
+
+.MessageTopicsHeading {
+    margin-bottom: 6px;
+
+    color: #8eb9e5;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+}
+
+.MessageTopic {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: rgba(255, 255, 255, .055);
+
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 8px;
+
+    transition:
+        background .3s ease,
+        transform .3s var(--smooth);
+}
+
+.MessageTopic:hover {
+    background: rgba(255, 255, 255, .10);
+
+    transform: translateX(3px);
+}
+
+.MessageTopicNumber {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 35px;
+
+    width: 35px;
+    height: 35px;
+
+    background: rgba(115, 183, 255, .12);
+    color: #91caff;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.MessageTopic div {
+    flex: 1;
+    min-width: 0;
+}
+
+.MessageTopic strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.MessageTopic small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #abc5df;
+
+    font-size: 11px;
+}
+
+.MessageTopicArrow {
+    margin-left: auto;
+
+    color: #8abfff;
+
+    font-size: 17px;
+}
+
+.MessageIntroFooter {
+    margin-top: auto;
+
+    padding-top: 30px;
+
+    color: #b4cbe3;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   CONTACT FORM
+================================================== */
+
+.MessageForm {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    padding: clamp(25px, 3.5vw, 42px);
+
+    background: #ffffff;
+
+    border: 1px solid #d0e1f3;
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+}
+
+.MessageComposeHead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid #e3ebf4;
+}
+
+.MessageComposeIntro h3 {
+    color: #123c63;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    line-height: 1.25;
+}
+
+.MessageComposeIntro p {
+    margin-top: 5px;
+
+    color: #6e859c;
+
+    font-size: 12px;
+}
+
+.MessageComposeLabel {
+    flex-shrink: 0;
+
+    padding: 6px 9px;
+
+    background: #edf5ff;
+    color: #2774cc;
+
+    border: 1px solid #d8e8fa;
+    border-radius: 5px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .7px;
+}
+
+
+/* Form Recipient */
+
+.MessageComposeTo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 45px;
+
+    padding: 10px 13px;
+
+    background: #f3f8fe;
+
+    border: 1px solid #dae7f6;
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+.MessageComposeTo > span:first-child {
+    color: #8297ad;
+}
+
+.MessageComposeTo strong {
+    flex: 1;
+
+    color: #315b83;
+
+    font-weight: 750;
+}
+
+.MessageRecipientCheck {
+    color: #268651;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+/* Spam Protection */
+
+.MessageTrap {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+}
+
+
+/* Form Fields */
+
+.MessageField {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.MessageField label {
+    color: #244b72;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.MessageField label span {
+    color: #2476e6;
+}
+
+.MessageField input,
+.MessageField textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    background: #f9fbfe;
+    color: #153b60;
+
+    border: 1px solid #d5e2f0;
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.MessageField input {
+    min-height: 45px;
+}
+
+.MessageField textarea {
+    min-height: 145px;
+
+    resize: vertical;
+}
+
+.MessageField input::placeholder,
+.MessageField textarea::placeholder {
+    color: #91a4b7;
+}
+
+.MessageField input:hover,
+.MessageField textarea:hover {
+    border-color: #a8c7e9;
+}
+
+.MessageField input:focus,
+.MessageField textarea:focus {
+    background: #ffffff;
+
+    border-color: #428ce7;
+
+    box-shadow: 0 0 0 4px rgba(36, 118, 230, .09);
+}
+
+
+/* Submit Button */
+
+.MessageSubmit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 50px;
+
+    padding: 13px 20px;
+
+    background: #2476e6;
+    color: #ffffff;
+
+    border: 0;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    box-shadow: 0 8px 20px rgba(36, 118, 230, .16);
+
+    transition:
+        background .3s ease,
+        transform .3s var(--smooth),
+        box-shadow .3s ease;
+}
+
+.MessageSubmit svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform .3s ease;
+}
+
+.MessageSubmit:hover:not(:disabled) {
+    background: #155ebc;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 25px rgba(36, 118, 230, .22);
+}
+
+.MessageSubmit:hover:not(:disabled) svg {
+    transform: translateX(4px);
+}
+
+.MessageSubmit:disabled {
+    opacity: .65;
+}
+
+.MessageFormHint {
+    color: #8294a8;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* Contact Form Status */
+
+.MessageStatus {
+    color: #446b95;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.MessageStatus:empty {
+    display: none;
+}
+
+.MessageStatus--success {
+    padding: 12px 14px;
+
+    background: #edf9f1;
+    color: #26764a;
+
+    border: 1px solid #c5e9d2;
+    border-radius: 7px;
+}
+
+.MessageStatus--error {
+    padding: 12px 14px;
+
+    background: #fff1f1;
+    color: #b23a3a;
+
+    border: 1px solid #f3caca;
+    border-radius: 7px;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.Footer {
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 65px 5.5% 0;
+
+    background: linear-gradient(
+        130deg,
+        #0b2849,
+        #071a33
+    );
+
+    color: #ffffff;
+}
+
+.Footer::before {
+    content: "";
+
+    position: absolute;
+    right: -160px;
+    bottom: -220px;
+    z-index: -1;
+
+    width: 470px;
+    height: 470px;
+
+    border: 60px solid rgba(255, 255, 255, .025);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.FooterContent {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr 1fr;
+
+    gap: clamp(25px, 4vw, 60px);
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    padding-bottom: 45px;
+}
+
+
+/* Footer Branding */
+
+.FooterEyebrow {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+    color: #8cc2f8;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+}
+
+.FooterEyebrowDot {
+    width: 7px;
+    height: 7px;
+
+    background: #64b4ff;
+
+    border-radius: 50%;
+}
+
+.FooterLogo {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: #ffffff;
+
+    font-size: 25px;
+    font-weight: 850;
+
+    line-height: 1.3;
+    letter-spacing: -.7px;
+}
+
+.FooterLogo span {
+    color: #83c3ff;
+}
+
+.FooterBrand p {
+    max-width: 350px;
+
+    color: #a8c0d8;
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.FooterBrandLine {
+    width: 55px;
+    height: 3px;
+
+    margin-top: 25px;
+
+    background: #428fe8;
+
+    border-radius: 3px;
+}
+
+
+/* Footer Columns */
+
+.FooterColumn {
+    min-width: 0;
+}
+
+.FooterHeading {
+    margin-bottom: 22px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.FooterInfo {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    padding: 15px;
+
+    background: rgba(255, 255, 255, .04);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 9px;
+}
+
+.FooterIcon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 38px;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(107, 175, 247, .1);
+    color: #8cc5ff;
+
+    border-radius: 8px;
+}
+
+.FooterIcon svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.FooterInfoText {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.FooterInfoText > strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.FooterInfoText address {
+    color: #afc6df;
+
+    font-size: 12px;
+    font-style: normal;
+
+    line-height: 1.85;
+}
+
+.FooterTextLink {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 10px;
+
+    color: #8cc5ff;
+
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.FooterTextLink:hover {
+    color: #ffffff;
+}
+
+.FooterPhone {
+    color: #bbd4ee;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.FooterPhone:hover {
+    color: #ffffff;
+}
+
+.FooterContactCards {
+    display: grid;
+
+    gap: 10px;
+}
+
+
+/* Facebook Link */
+
+.FooterFacebook {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: rgba(36, 118, 230, .12);
+
+    border: 1px solid rgba(125, 184, 255, .17);
+    border-radius: 9px;
+
+    transition:
+        background .3s ease,
+        transform .3s var(--smooth);
+}
+
+.FooterFacebook:hover {
+    background: rgba(36, 118, 230, .24);
+
+    transform: translateY(-2px);
+}
+
+.FooterFacebookIcon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 38px;
+
+    width: 38px;
+    height: 38px;
+
+    background: #2374db;
+    color: #ffffff;
+
+    border-radius: 8px;
+}
+
+.FooterFacebookIcon svg {
+    width: 23px;
+    height: 23px;
+
+    fill: currentColor;
+}
+
+.FooterFacebookText {
+    min-width: 0;
+}
+
+.FooterFacebookText strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.FooterFacebookText small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #a4c9f0;
+
+    font-size: 11px;
+}
+
+
+/* Footer Bottom */
+
+.FooterBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    padding: 20px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+.FooterBottom p {
+    color: #91abc5;
+
+    font-size: 11px;
+}
+
+.FooterBottom a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #afc9e4;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.FooterBottom a:hover {
+    color: #ffffff;
+}
+
+
+/* ==================================================
+   ANIMATIONS
+================================================== */
+
+@keyframes WelcomeReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes Pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(34, 123, 232, .12);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(34, 123, 232, .05);
+    }
+
+}
+
+
+/* Scroll Reveal */
+
+.Reveal,
+[data-reveal] {
+    transition:
+        opacity .65s var(--smooth),
+        transform .65s var(--smooth);
+}
+
+.Reveal.is-visible,
+[data-reveal].is-visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+
+/* Large Desktop */
+
+@media (min-width: 1600px) {
+
+    .Box1 {
+        min-height: 780px;
+
+        padding-right: 8%;
+        padding-left: 8%;
+    }
+
+    .HeroVisual {
+        max-width: 690px;
+    }
+
+    .HeroPhotoFrame {
+        height: 570px;
+    }
+
+}
+
+
+/* Smaller Desktop */
+
+@media (max-width: 1250px) {
+
+    .Header {
+        gap: 12px;
+
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+
+    .Header nav a {
+        padding-right: 9px;
+        padding-left: 9px;
+
+        font-size: 11px;
+    }
+
+    .HeaderContact {
+        padding: 11px 14px;
+    }
+
+    .BrandMark,
+    .Header .Logo .BrandMark {
+        flex-basis: 48px;
+
+        width: 48px;
+        height: 48px;
+    }
+
+    .LogoText {
+        font-size: 15px;
+    }
+
+    .Box1 {
+        min-height: 640px;
+    }
+
+    .ProcessContainer {
+        gap: 15px;
+    }
+
+    .ProcessCard {
+        padding: 26px 20px;
+    }
+
+}
+
+
+/* ==================================================
+   TABLET NAVIGATION
+================================================== */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --header-height: 76px;
+    }
+
+    .Header {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+
+        gap: 15px;
+
+        padding: 12px 24px;
+    }
+
+    .Header nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 20px;
+        right: 20px;
+
+        visibility: hidden;
+
+        padding: 10px;
+
+        background: #ffffff;
+
+        border: 1px solid #dce8f4;
+        border-radius: 12px;
+
+        box-shadow: 0 18px 40px rgba(7, 38, 80, .14);
+
+        opacity: 0;
+
+        transform: translateY(-10px);
+
+        pointer-events: none;
+
+        transition:
+            opacity .3s ease,
+            visibility .3s ease,
+            transform .3s var(--smooth);
+    }
+
+    .Header nav.is-open {
+        visibility: visible;
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+        pointer-events: auto;
+    }
+
+    .Header nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 4px;
+
+        padding: 0;
+
+        background: transparent;
+
+        border: 0;
+        border-radius: 0;
+    }
+
+    .Header nav a {
+        display: flex;
+        justify-content: flex-start;
+
+        width: 100%;
+        min-height: 45px;
+
+        padding: 12px 15px;
+
+        border-radius: 7px;
+
+        font-size: 13px;
+    }
+
+    .Header nav a.active {
+        background: #edf5ff;
+
+        box-shadow: none;
+    }
+
+    .MobileNavToggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 5px;
+
+        width: 43px;
+        height: 43px;
+
+        background: #f1f7ff;
+
+        border: 1px solid #d8e7f7;
+        border-radius: 8px;
+    }
+
+    .MobileNavToggle span {
+        display: block;
+
+        width: 19px;
+        height: 2px;
+
+        background: #194d7c;
+
+        border-radius: 2px;
+
+        transition:
+            opacity .25s ease,
+            transform .3s var(--smooth);
+    }
+
+    .MobileNavToggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .MobileNavToggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .MobileNavToggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .HeaderContact {
+        min-height: 43px;
+    }
+
+    .Box1 {
+        gap: 32px;
+
+        padding: 65px 5% 85px;
+    }
+
+    .WelcomeContent h1 {
+        font-size: clamp(38px, 5vw, 55px);
+
+        letter-spacing: -2px;
+    }
+
+    .HeroPhotoFrame {
+        height: 420px;
+
+        border-radius: 150px 9px 9px 9px;
+    }
+
+    .HeroVisualGlow {
+        border-radius: 150px 8px 8px 8px;
+    }
+
+    .ProcessContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ProcessCard {
+        min-height: 230px;
+    }
+
+}
+
+
+/* ==================================================
+   TABLET LAYOUT
+================================================== */
+
+@media (max-width: 900px) {
+
+    .Box1 {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 35px;
+
+        min-height: auto;
+
+        padding: 65px 6% 90px;
+    }
+
+    .Box1::after {
+        top: auto;
+        bottom: 0;
+
+        width: 100%;
+        height: 24%;
+    }
+
+    .WelcomeContent {
+        max-width: 700px;
+    }
+
+    .WelcomeContent h1 {
+        max-width: 650px;
+
+        font-size: clamp(42px, 7vw, 62px);
+    }
+
+    .HeroVisual {
+        justify-self: center;
+
+        max-width: 650px;
+
+        padding: 18px 20px 20px 0;
+    }
+
+    .HeroPhotoFrame {
+        height: 440px;
+    }
+
+    .ScrollHint {
+        color: #b1cce5;
+    }
+
+    .ServiceCard {
+        grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+    }
+
+    .ServiceDetails {
+        padding: 28px;
+    }
+
+    .ServiceTitleRow h3 {
+        font-size: 24px;
+    }
+
+    .GalleryShell {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 35px;
+    }
+
+    .GalleryShell .SectionTitle {
+        max-width: 650px;
+    }
+
+    .GalleryContainer {
+        height: 480px;
+    }
+
+    .MessageLayout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .MessageIntroFooter {
+        padding-top: 25px;
+    }
+
+    .FooterContent {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .FooterBrand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* ==================================================
+   SMALL TABLET
+================================================== */
+
+@media (max-width: 768px) {
+
+    .SectionTitle {
+        margin-bottom: 32px;
+    }
+
+    .SectionTitle h2 {
+        font-size: clamp(32px, 6vw, 43px);
+
+        letter-spacing: -1.2px;
+    }
+
+    .SectionTitle p {
+        font-size: 13px;
+    }
+
+    .Purpose,
+    .Services,
+    .Gallery,
+    .Achievements,
+    .CustomerFeedback,
+    .Process,
+    .MessageSection {
+        padding: 65px 24px;
+    }
+
+    .Purpose .SectionTitle {
+        margin-bottom: 30px;
+    }
+
+    .PurposeGrid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+    }
+
+    .PurposeCard {
+        min-height: auto;
+
+        padding: 30px;
+    }
+
+    .ServiceCard {
+        grid-template-columns: minmax(0, 1fr);
+
+        border-top: 3px solid #2476e6;
+        border-left-width: 1px;
+    }
+
+    .ServicePhotos {
+        min-height: 300px;
+    }
+
+    .ServiceDetails {
+        padding: 25px;
+    }
+
+    .AchievementPhotoCard {
+        flex-basis: 280px;
+
+        width: 280px;
+    }
+
+    .AchievementPhotoImage {
+        height: 210px;
+    }
+
+    .Footer {
+        padding: 45px 24px 0;
+    }
+
+    .FooterContent {
+        gap: 25px;
+
+        padding-bottom: 30px;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 540px) {
+
+    :root {
+        --header-height: 68px;
+    }
+
+    .Header {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        gap: 10px;
+
+        padding: 10px 16px;
+    }
+
+    .HeaderContact {
+        display: none;
+    }
+
+    .MobileContactItem {
+        display: block;
+    }
+
+    .Logo {
+        gap: 9px;
+    }
+
+    .BrandMark,
+    .Header .Logo .BrandMark {
+        flex-basis: 42px;
+
+        width: 42px;
+        height: 42px;
+
+        border-radius: 9px;
+    }
+
+    .LogoText {
+        font-size: 15px;
+
+        letter-spacing: -.4px;
+    }
+
+    .MobileNavToggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .Header nav {
+        left: 12px;
+        right: 12px;
+    }
+
+    .Box1 {
+        gap: 30px;
+
+        padding: 45px 20px 70px;
+    }
+
+    .WelcomeLabel {
+        margin-bottom: 20px;
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .WelcomeContent h1 {
+        margin-bottom: 18px;
+
+        font-size: clamp(35px, 9vw, 47px);
+
+        line-height: 1.12;
+        letter-spacing: -1.6px;
+    }
+
+    .WelcomeContent > p {
+        font-size: 13px;
+
+        line-height: 1.85;
+    }
+
+    .HeroActions {
+        gap: 10px;
+
+        margin-top: 25px;
+    }
+
+    .MainButton,
+    .SecondaryButton {
+        min-height: 47px;
+
+        padding: 12px 15px;
+
+        font-size: 11px;
+    }
+
+    .HeroFeatures {
+        gap: 10px 14px;
+
+        margin-top: 25px;
+    }
+
+    .HeroFeatures span {
+        font-size: 10px;
+    }
+
+    .HeroFeatures span::before {
+        width: 12px;
+    }
+
+    .HeroVisual {
+        padding: 12px 13px 15px 0;
+    }
+
+    .HeroPhotoFrame {
+        height: clamp(255px, 70vw, 350px);
+
+        border-width: 5px;
+        border-radius: 100px 7px 7px 7px;
+    }
+
+    .HeroVisualGlow {
+        inset: 0 0 5px 18px;
+
+        border-radius: 100px 7px 7px 7px;
+    }
+
+    .HeroPhotoCaption {
+        left: 17px;
+        right: 17px;
+        bottom: 17px;
+
+        gap: 5px;
+    }
+
+    .HeroPhotoCaption span {
+        font-size: 9px;
+    }
+
+    .HeroPhotoCaption strong {
+        font-size: 18px;
+    }
+
+    .ScrollHint {
+        bottom: 18px;
+
+        font-size: 8px;
+    }
+
+    .SectionTitle h2 {
+        font-size: 32px;
+    }
+
+    .SectionLabel {
+        font-size: 9px;
+
+        letter-spacing: 1.3px;
+    }
+
+    .Purpose,
+    .Services,
+    .Gallery,
+    .Achievements,
+    .CustomerFeedback,
+    .Process,
+    .MessageSection {
+        padding: 50px 18px;
+    }
+
+    .PurposeCard {
+        padding: 25px;
+
+        border-radius: 12px;
+    }
+
+    .PurposeIcon {
+        width: 50px;
+        height: 50px;
+
+        margin-bottom: 20px;
+
+        border-radius: 12px;
+    }
+
+    .PurposeIcon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .PurposeCard h3 {
+        font-size: 28px;
+    }
+
+    .PurposeCard p {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+    .ServiceContainer {
+        gap: 18px;
+    }
+
+    .ServicePhotos {
+        min-height: 235px;
+    }
+
+    .ServiceDetails {
+        gap: 14px;
+
+        padding: 20px;
+    }
+
+    .ServiceIcon {
+        flex-basis: 43px;
+
+        width: 43px;
+        height: 43px;
+
+        border-radius: 9px;
+    }
+
+    .ServiceIcon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .ServiceTitleRow {
+        gap: 11px;
+    }
+
+    .ServiceTitleRow h3 {
+        font-size: 24px;
+    }
+
+    .ServiceDetails > p {
+        font-size: 13px;
+    }
+
+    .ServiceOfferings {
+        padding: 14px;
+    }
+
+    .ServiceOfferingsList li {
+        font-size: 12px;
+    }
+
+    .PhotoTopBadge {
+        top: 12px;
+        left: 12px;
+
+        padding: 6px 9px;
+
+        font-size: 8px;
+    }
+
+    .PhotoCounter {
+        right: 12px;
+        bottom: 12px;
+
+        font-size: 10px;
+    }
+
+    .GalleryContainer {
+        gap: 9px;
+
+        height: 390px;
+
+        padding: 9px;
+
+        border-radius: 10px;
+    }
+
+    .GalleryGroup {
+        gap: 9px;
+
+        padding-bottom: 9px;
+    }
+
+    .GalleryPhoto {
+        height: 160px;
+
+        border-width: 2px;
+        border-radius: 7px;
+    }
+
+    .FeedbackPhoto {
+        height: 190px;
+    }
+
+    .FeedbackPlaceholder {
+        padding: 10px;
+    }
+
+    .FeedbackPlaceholderSymbol {
+        font-size: 40px;
+    }
+
+    .FeedbackPlaceholder strong {
+        font-size: 11px;
+    }
+
+    .FeedbackPlaceholder small {
+        font-size: 8px;
+    }
+
+    .AchievementPhotoCard {
+        flex-basis: 235px;
+
+        width: 235px;
+
+        padding: 6px;
+    }
+
+    .AchievementPhotoImage {
+        height: 185px;
+    }
+
+    .AchievementGroup {
+        gap: 12px;
+
+        padding-right: 12px;
+    }
+
+    .ProcessContainer {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .ProcessCard {
+        min-height: auto;
+
+        padding: 24px;
+    }
+
+    .ProcessIcon {
+        width: 45px;
+        height: 45px;
+
+        margin-bottom: 18px;
+    }
+
+    .ProcessCard h3 {
+        font-size: 18px;
+    }
+
+    .MessageLayout {
+        gap: 18px;
+    }
+
+    .MessageIntro {
+        padding: 25px;
+    }
+
+    .MessageIntro h3 {
+        font-size: 30px;
+    }
+
+    .MessageIntroTop p {
+        font-size: 13px;
+    }
+
+    .MessageForm {
+        gap: 15px;
+
+        padding: 22px 18px;
+    }
+
+    .MessageComposeHead {
+        gap: 8px;
+    }
+
+    .MessageComposeIntro h3 {
+        font-size: 22px;
+    }
+
+    .MessageComposeLabel {
+        padding: 5px 7px;
+
+        font-size: 8px;
+    }
+
+    .MessageField input,
+    .MessageField textarea {
+        font-size: 14px;
+    }
+
+    .Footer {
+        padding: 40px 18px 0;
+    }
+
+    .FooterContent {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 25px;
+    }
+
+    .FooterBrand {
+        grid-column: auto;
+    }
+
+    .FooterHeading {
+        margin-bottom: 14px;
+    }
+
+    .FooterBottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+}
+
+
+/* ==================================================
+   EXTRA SMALL MOBILE
+================================================== */
+
+@media (max-width: 360px) {
+
+    .LogoText {
+        font-size: 13px;
+    }
+
+    .BrandMark,
+    .Header .Logo .BrandMark {
+        flex-basis: 38px;
+
+        width: 38px;
+        height: 38px;
+    }
+
+    .HeroActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .WelcomeContent h1 {
+        font-size: 34px;
+    }
+
+    .PurposeCard,
+    .ProcessCard {
+        padding: 20px;
+    }
+
+    .MessageComposeHead {
+        flex-direction: column;
+    }
+
+    .MessageIntro {
+        padding: 20px;
+    }
+
+    .GalleryPhoto {
+        height: 145px;
+    }
+
+    .FeedbackPhoto {
+        height: 175px;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCED MOTION ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+
+    .WelcomeContent,
+    .HeroVisual {
+        opacity: 1;
+
+        transform: none;
+    }
+
+    .PurposeCard:hover,
+    .PurposeCard:hover .PurposeIcon,
+    .ServiceCard:hover,
+    .ProcessCard:hover,
+    .AchievementPhotoCard:hover,
+    .GalleryPhoto:hover img,
+    .HeroPhotoFrame:hover .HeroWorkPhoto {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   END OF STYLESHEET
+================================================== */
